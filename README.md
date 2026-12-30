@@ -118,3 +118,100 @@ HiWatch-Rag/
 | `search/` | Perform semantic similarity search |
 | `rag/` | Generate answers using Gemini |
 | `tests/` | Test individual components and the integrated pipeline |
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/HiWatch-Rag.git
+cd HiWatch-Rag
+```
+
+Replace `YOUR_USERNAME` with your GitHub username.
+
+### 2. Create a Virtual Environment
+
+For macOS/Linux:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure Google Drive API
+
+The application uses Google OAuth 2.0 to access documents stored in Google Drive.
+
+1. Open the [Google Cloud Console](https://console.cloud.google.com/).
+2. Create or select a Google Cloud project.
+3. Enable the Google Drive API.
+4. Configure the OAuth consent screen.
+5. Create an OAuth client ID with the Desktop App application type.
+6. Download the OAuth client credentials JSON file.
+7. Rename the downloaded file to `credentials.json`.
+8. Place it in the project root directory.
+
+On the first authenticated request, the application opens a browser for Google sign-in and authorization. The resulting OAuth token is stored locally in `token.json`.
+
+### 5. Configure Gemini API
+
+1. Visit [Google AI Studio](https://aistudio.google.com/api-keys).
+2. Generate a Gemini API key.
+3. Create a `.env` file in the project root.
+
+Add the following:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Replace the placeholder with your actual API key.
+
+**Important:** Never commit `.env`, `credentials.json`, or `token.json` to GitHub.
+
+### 6. Configure the Google Drive Folder
+
+Create a folder in Google Drive containing the documents you want to index.
+
+Copy its folder ID from the Google Drive URL.
+
+Pass this folder ID to the ingestion function:
+
+```python
+from app.processing.ingest import ingest_drive_folder
+
+folder_id = "YOUR_GOOGLE_DRIVE_FOLDER_ID"
+
+result = ingest_drive_folder(folder_id)
+
+print(result)
+```
+
+The system recursively discovers supported documents inside the specified folder and its subfolders.
+
+### 7. Run Component Tests
+
+Run tests from the project root using Python's module execution syntax.
+
+For example:
+
+```bash
+python -m tests.test_google_drive
+python -m tests.test_extract
+python -m tests.test_clean
+python -m tests.test_chunk
+python -m tests.test_embeddings
+python -m tests.test_vector_store
+python -m tests.test_search
+python -m tests.test_ingest
+python -m tests.test_gemini
+```
+
+Note: Google Drive and Gemini tests require valid credentials and API configuration. The ingestion test uses the configured sample Drive folder ID in its test file.
