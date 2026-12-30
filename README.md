@@ -18,3 +18,36 @@ HiWatch-Rag aims to simplify this process by:
 - Generating vector embeddings for semantic representation.
 - Retrieving relevant information based on user queries.
 - Using an LLM to generate answers grounded in retrieved document content.
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Google Drive API | Fetching documents from Google Drive |
+| Google OAuth 2.0 | Secure Google Drive authentication |
+| PyPDF | Extracting text from PDF documents |
+| SentenceTransformers | Generating document and query embeddings |
+| all-MiniLM-L6-v2 | Pre-trained embedding model |
+| FAISS | Vector storage and similarity search |
+| Google Gemini API | Generating answers using retrieved context |
+| python-dotenv | Managing environment variables |
+
+### Why These Technologies?
+
+- **SentenceTransformers:** Converts text into dense numerical vectors that capture semantic meaning, enabling similarity-based retrieval.
+- **all-MiniLM-L6-v2:** A lightweight embedding model that produces 384-dimensional vectors, making it suitable for efficient semantic search.
+- **FAISS:** Provides efficient similarity search over stored embeddings without requiring a separate vector database server.
+- **Google Gemini:** Generates natural-language answers using relevant document chunks retrieved by the RAG pipeline.
+- **Google Drive API:** Allows the system to work with documents stored in a user-specified Drive folder rather than relying on manually uploaded files.
+
+### Core Architecture
+
+The project follows a Retrieval-Augmented Generation (RAG) architecture:
+
+1. **Document ingestion:** Fetch supported documents from Google Drive.
+2. **Text extraction:** Extract readable content from PDFs, Google Docs, and TXT files.
+3. **Preprocessing:** Clean extracted text and divide it into overlapping chunks.
+4. **Embedding generation:** Convert chunks into numerical vectors using SentenceTransformers.
+5. **Vector storage:** Store embeddings and associated metadata using FAISS.
+6. **Retrieval:** Convert user queries into embeddings and retrieve the most relevant chunks.
+7. **Answer generation:** Pass retrieved context to Gemini to generate grounded answers.
