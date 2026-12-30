@@ -1,0 +1,19 @@
+
+# Secrets
+credentials.json
+token.json
+.env
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
