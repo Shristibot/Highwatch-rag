@@ -1,0 +1,21 @@
+[
+  {
+    "question": "What is the refund window under the latest refund policy?",
+    "expected_sources": ["Refund_Policy.pdf"]
+  },
+  {
+    "question": "How many days of annual leave do interns get?",
+    "expected_sources": ["Leave_Policy"]
+  },
+  {
+    "question": "What is the hotel expense limit for G7 employees in Tier 2 cities?",
+    "expected_sources": ["Travel_Expense_Policy.pdf"]
+  },
+  {
+    "question": "What is the refund policy?",
+    "expected_sources": [
+      "Refund_Policy_2024.pdf",
+      "Refund_Policy.pdf"
+    ]
+  }
+]

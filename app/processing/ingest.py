@@ -3,6 +3,7 @@ from app.connectors.google_drive import list_drive_files
 from app.processing.extract import extract_text
 from app.processing.clean import clean_text
 from app.processing.chunk import chunk_text
+from app.processing.document_metadata import extract_document_metadata
 from app.embeddings.embed import generate_embeddings
 from app.vector_store.store import build_vector_store, save_vector_store
 
@@ -12,8 +13,8 @@ def ingest_drive_folder(folder_id, chunk_size=1000, overlap=200):
     Ingest documents from a Google Drive folder.
 
     Pipeline:
-    Drive -> Extraction -> Cleaning -> Chunking
-    -> Embeddings -> FAISS
+    Drive -> Extraction -> Cleaning -> Metadata Extraction
+    -> Chunking -> Embeddings -> FAISS
 
     Args:
         folder_id: Google Drive folder ID.
@@ -56,14 +57,20 @@ def ingest_drive_folder(folder_id, chunk_size=1000, overlap=200):
                 print("Skipped: No extractable text.")
                 continue
 
-            # Prepare document metadata.
+            # Extract document-level metadata.
+            document_metadata = extract_document_metadata(cleaned_text)
+
+            # Prepare metadata shared by all chunks of this document.
             metadata = {
                 "doc_id": file_id,
                 "file_name": file_name,
                 "source": "gdrive",
                 "mime_type": file["mimeType"],
-                "modified_time": file.get("modifiedTime")
+                "modified_time": file.get("modifiedTime"),
+                **document_metadata
             }
+
+            print("Document metadata:", document_metadata)
 
             # Split document into chunks.
             document_chunks = chunk_text(
@@ -117,3 +124,4 @@ def ingest_drive_folder(folder_id, chunk_size=1000, overlap=200):
         "empty": empty_files,
         "failed": failed_files
     }
+
