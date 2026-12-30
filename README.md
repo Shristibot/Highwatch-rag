@@ -51,3 +51,70 @@ The project follows a Retrieval-Augmented Generation (RAG) architecture:
 5. **Vector storage:** Store embeddings and associated metadata using FAISS.
 6. **Retrieval:** Convert user queries into embeddings and retrieve the most relevant chunks.
 7. **Answer generation:** Pass retrieved context to Gemini to generate grounded answers.
+## Project Structure
+
+```text
+HiWatch-Rag/
+│
+├── app/
+│   ├── api/
+│   │
+│   ├── connectors/
+│   │   └── google_drive.py
+│   │
+│   ├── processing/
+│   │   ├── extract.py
+│   │   ├── clean.py
+│   │   ├── chunk.py
+│   │   └── ingest.py
+│   │
+│   ├── embeddings/
+│   │   └── embed.py
+│   │
+│   ├── vector_store/
+│   │   └── store.py
+│   │
+│   ├── search/
+│   │   └── search.py
+│   │
+│   ├── rag/
+│   │   └── generator.py
+│   │
+│   └── main.py
+│
+├── tests/
+│   ├── test_google_drive.py
+│   ├── test_extract.py
+│   ├── test_clean.py
+│   ├── test_chunk.py
+│   ├── test_embeddings.py
+│   ├── test_vector_store.py
+│   ├── test_search.py
+│   ├── test_ingest.py
+│   ├── test_gemini.py
+│   └── inspect_chunks.py
+│
+├── vector_store/          # Generated FAISS data (ignored by Git)
+│
+├── data/
+├── .env                   # Environment variables (not committed)
+├── .gitignore
+├── requirements.txt
+├── Dockerfile
+└── README.md
+```
+
+### Module Responsibilities
+
+| Module | Responsibility |
+|---|---|
+| `connectors/` | Google Drive authentication and document discovery |
+| `processing/extract.py` | Extract text from supported document formats |
+| `processing/clean.py` | Normalize and clean extracted text |
+| `processing/chunk.py` | Split documents into overlapping chunks |
+| `processing/ingest.py` | Coordinate the document ingestion pipeline |
+| `embeddings/` | Generate vector embeddings |
+| `vector_store/` | Build, save, and load the FAISS index |
+| `search/` | Perform semantic similarity search |
+| `rag/` | Generate answers using Gemini |
+| `tests/` | Test individual components and the integrated pipeline |
