@@ -215,3 +215,69 @@ python -m tests.test_gemini
 ```
 
 Note: Google Drive and Gemini tests require valid credentials and API configuration. The ingestion test uses the configured sample Drive folder ID in its test file.
+
+## Example Queries
+
+Once documents have been ingested and indexed, users can ask natural-language questions about their contents.
+
+The following questions use the Nimbus Retail sample dataset:
+
+| Category | Example Question |
+|---|---|
+| Refund Policy | What is our refund policy? |
+| Compliance | What are our company policies on compliance? |
+| Human Resources | How many earned leaves does an intern get? |
+| Travel | What is the hotel limit for grade G7 in a Tier 2 city? |
+| IT Security | What should I do if I lose my laptop? |
+| Security SOP | What does SOP-SEC-014 cover? |
+| Learning & Development | What is the annual learning budget? |
+| Vendor Management | What are the payment terms with Kaveri Logistics? |
+| Procurement | When are supplier deliveries? |
+| Compensation | What is the CEO's salary? |
+
+### Example Question and Answer
+
+**Question:**
+
+What is our refund policy?
+
+**Example response:**
+
+Nimbus Retail's latest refund policy (Version 2.0, effective 1 April 2026) allows customers to request a refund within 14 days of delivery.
+
+Key conditions include:
+
+- Items must be unused and in their original packaging.
+- Perishable goods and gift cards are non-refundable.
+- Approved refunds are processed to the original payment method within 7 working days.
+- No restocking fee applies.
+
+**Source:** `Refund_Policy.pdf`
+
+*This example illustrates the expected answer format. Actual responses depend on the documents retrieved and supplied to the language model.*
+
+## Current Implementation Status
+
+### Implemented
+
+- [x] Google Drive OAuth authentication
+- [x] Recursive document discovery
+- [x] PDF, Google Docs, and TXT text extraction
+- [x] Text cleaning and normalization
+- [x] Overlapping document chunking
+- [x] SentenceTransformers embedding generation
+- [x] FAISS vector indexing and storage
+- [x] Semantic similarity search
+- [x] Gemini-powered answer generation
+- [x] Source filename extraction
+
+### Planned Improvements
+
+- [ ] FastAPI endpoints (`/sync-drive` and `/ask`)
+- [ ] Incremental document synchronization
+- [ ] Document update, rename, and deletion handling
+- [ ] Improved retrieval relevance and ranking
+- [ ] Duplicate document detection
+- [ ] Policy version conflict resolution
+- [ ] Automated retrieval evaluation
+- [ ] Docker-based deployment
