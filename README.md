@@ -281,3 +281,35 @@ Key conditions include:
 - [ ] Policy version conflict resolution
 - [ ] Automated retrieval evaluation
 - [ ] Docker-based deployment
+## Future Scope
+
+The project can be extended with the following capabilities:
+
+- **Incremental Synchronization:** Detect newly added, modified, renamed, and deleted Google Drive documents without rebuilding the entire vector index.
+- **Advanced Retrieval:** Implement hybrid search, reranking, and metadata-based filtering to improve retrieval accuracy.
+- **Improved Chunking:** Introduce structure-aware and table-aware chunking for better preservation of document context.
+- **Document Version Management:** Identify outdated policies and prioritize the latest effective versions.
+- **Evaluation Framework:** Build a test dataset to measure retrieval quality, answer relevance, and factual accuracy.
+- **API Development:** Expose ingestion and question-answering functionality through FastAPI endpoints.
+- **Containerization:** Package the application using Docker for easier deployment.
+- **Scalability:** Explore production-grade vector databases and asynchronous ingestion pipelines.
+
+## Known Limitations
+
+- Scanned PDFs currently require OCR, which is not implemented.
+- Encrypted and corrupted PDFs may fail during text extraction.
+- Retrieval can return duplicate or outdated document content.
+- Incremental synchronization and automated deletion handling are not yet implemented.
+- The application currently uses local FAISS storage.
+
+## Dataset
+
+The current implementation is tested using the Nimbus Retail sample dataset provided as part of the assignment.
+
+The dataset contains fictional company documents covering HR policies, compliance, travel expenses, IT security, refunds, and vendor management.
+
+The system is designed to accept different Google Drive folder IDs, allowing it to work with other document collections as well.
+
+## License
+
+This project was developed as part of an AI Platform Engineering trial assignment.
