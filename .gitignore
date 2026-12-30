@@ -18,5 +18,4 @@ __pycache__/
 .idea/
 .DS_Store
 
-# Generated vector database
-vector_store/
+/vector_store/
