@@ -1,12 +1,12 @@
 # HiWatch-Rag
 
-### A Google Drive-powered Retrieval-Augmented Generation (RAG) System
+### A Google Drive-Powered Retrieval-Augmented Generation (RAG) System
 
 HiWatch-Rag is a document-based question-answering system that connects to Google Drive, processes documents, stores their vector embeddings, and uses a Large Language Model (LLM) to generate context-aware answers.
 
 The system follows a Retrieval-Augmented Generation (RAG) architecture, allowing users to ask natural-language questions and receive answers grounded in information retrieved from their documents.
 
-### Problem Statement
+## Problem Statement
 
 Organizations store large amounts of information across PDFs, Google Docs, and text files. Finding specific information across these documents manually can be time-consuming.
 
@@ -14,10 +14,11 @@ HiWatch-Rag aims to simplify this process by:
 
 - Connecting to a specified Google Drive folder.
 - Extracting and processing documents automatically.
-- Splitting documents into meaningful chunks.
+- Splitting documents into smaller, overlapping chunks.
 - Generating vector embeddings for semantic representation.
 - Retrieving relevant information based on user queries.
 - Using an LLM to generate answers grounded in retrieved document content.
+
 ## Technology Stack
 
 | Technology | Purpose |
@@ -40,7 +41,7 @@ HiWatch-Rag aims to simplify this process by:
 - **Google Gemini:** Generates natural-language answers using relevant document chunks retrieved by the RAG pipeline.
 - **Google Drive API:** Allows the system to work with documents stored in a user-specified Drive folder rather than relying on manually uploaded files.
 
-### Core Architecture
+## Core Architecture
 
 The project follows a Retrieval-Augmented Generation (RAG) architecture:
 
@@ -51,6 +52,48 @@ The project follows a Retrieval-Augmented Generation (RAG) architecture:
 5. **Vector storage:** Store embeddings and associated metadata using FAISS.
 6. **Retrieval:** Convert user queries into embeddings and retrieve the most relevant chunks.
 7. **Answer generation:** Pass retrieved context to Gemini to generate grounded answers.
+
+```text
+                  Google Drive
+                       |
+                       v
+              Document Discovery
+                       |
+                       v
+                Text Extraction
+                       |
+                       v
+                Text Cleaning
+                       |
+                       v
+              Document Chunking
+                       |
+                       v
+             Embedding Generation
+                       |
+                       v
+                FAISS Index
+                       |
+                       |
+User Query ------------+
+      |
+      v
+Query Embedding
+      |
+      v
+Semantic Retrieval
+      |
+      v
+Relevant Document Chunks
+      |
+      v
+       Gemini LLM
+      |
+      v
+  Generated Answer
+  + Source Filenames
+```
+
 ## Project Structure
 
 ```text
@@ -58,6 +101,9 @@ HiWatch-Rag/
 │
 ├── app/
 │   ├── api/
+│   │   ├── __init__.py
+│   │   ├── query.py
+│   │   └── sync.py
 │   │
 │   ├── connectors/
 │   │   └── google_drive.py
@@ -80,9 +126,12 @@ HiWatch-Rag/
 │   ├── rag/
 │   │   └── generator.py
 │   │
+│   ├── __init__.py
 │   └── main.py
 │
 ├── tests/
+│   ├── __init__.py
+│   ├── test_drive.py
 │   ├── test_google_drive.py
 │   ├── test_extract.py
 │   ├── test_clean.py
@@ -92,10 +141,10 @@ HiWatch-Rag/
 │   ├── test_search.py
 │   ├── test_ingest.py
 │   ├── test_gemini.py
+│   ├── test_gemini_config.py
 │   └── inspect_chunks.py
 │
 ├── vector_store/          # Generated FAISS data (ignored by Git)
-│
 ├── data/
 ├── .env                   # Environment variables (not committed)
 ├── .gitignore
@@ -104,19 +153,19 @@ HiWatch-Rag/
 └── README.md
 ```
 
-### Module Responsibilities
+## Module Responsibilities
 
 | Module | Responsibility |
 |---|---|
-| `connectors/` | Google Drive authentication and document discovery |
+| `connectors/google_drive.py` | Google Drive authentication and document discovery |
 | `processing/extract.py` | Extract text from supported document formats |
 | `processing/clean.py` | Normalize and clean extracted text |
 | `processing/chunk.py` | Split documents into overlapping chunks |
 | `processing/ingest.py` | Coordinate the document ingestion pipeline |
-| `embeddings/` | Generate vector embeddings |
-| `vector_store/` | Build, save, and load the FAISS index |
-| `search/` | Perform semantic similarity search |
-| `rag/` | Generate answers using Gemini |
+| `embeddings/embed.py` | Generate vector embeddings |
+| `vector_store/store.py` | Build, save, and load the FAISS index |
+| `search/search.py` | Perform semantic similarity search |
+| `rag/generator.py` | Generate answers using Gemini |
 | `tests/` | Test individual components and the integrated pipeline |
 
 ## Installation and Setup
@@ -124,11 +173,9 @@ HiWatch-Rag/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/HiWatch-Rag.git
-cd HiWatch-Rag
+git clone https://github.com/Shristibot/Highwatch-rag.git
+cd Highwatch-rag
 ```
-
-Replace `YOUR_USERNAME` with your GitHub username.
 
 ### 2. Create a Virtual Environment
 
@@ -196,13 +243,14 @@ print(result)
 
 The system recursively discovers supported documents inside the specified folder and its subfolders.
 
+The folder ID is supplied dynamically, so the ingestion pipeline is not restricted to the Nimbus Retail sample dataset.
+
 ### 7. Run Component Tests
 
 Run tests from the project root using Python's module execution syntax.
 
-For example:
-
 ```bash
+python -m tests.test_drive
 python -m tests.test_google_drive
 python -m tests.test_extract
 python -m tests.test_clean
@@ -211,10 +259,11 @@ python -m tests.test_embeddings
 python -m tests.test_vector_store
 python -m tests.test_search
 python -m tests.test_ingest
+python -m tests.test_gemini_config
 python -m tests.test_gemini
 ```
 
-Note: Google Drive and Gemini tests require valid credentials and API configuration. The ingestion test uses the configured sample Drive folder ID in its test file.
+**Note:** Google Drive and Gemini tests require valid credentials and API configuration. The ingestion test uses the configured sample Drive folder ID in its test file.
 
 ## Example Queries
 
@@ -281,6 +330,7 @@ Key conditions include:
 - [ ] Policy version conflict resolution
 - [ ] Automated retrieval evaluation
 - [ ] Docker-based deployment
+
 ## Future Scope
 
 The project can be extended with the following capabilities:
@@ -301,6 +351,7 @@ The project can be extended with the following capabilities:
 - Retrieval can return duplicate or outdated document content.
 - Incremental synchronization and automated deletion handling are not yet implemented.
 - The application currently uses local FAISS storage.
+- FastAPI endpoints and Docker-based deployment are not yet implemented.
 
 ## Dataset
 
