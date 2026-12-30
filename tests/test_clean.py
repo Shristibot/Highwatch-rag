@@ -1,22 +1,41 @@
-from app.connectors.google_drive import list_drive_files
-from app.processing.extract import extract_text
+
 from app.processing.clean import clean_text
 
 
-files = list_drive_files()
+def test_clean_text():
 
-print("Testing text cleaning...\n")
+    sample_text = """
+    
+    
+       Refund     Policy
 
-for file in files[:3]:
 
-    print("=" * 60)
-    print("File:", file["name"])
+    Customers    may request a refund.
+    
+    within 14 days of delivery.
 
-    raw_text = extract_text(file)
-    cleaned_text = clean_text(raw_text)
 
-    print("Original characters:", len(raw_text))
-    print("Cleaned characters:", len(cleaned_text))
+    """
 
-    print("\nCleaned preview:")
-    print(cleaned_text[:500])
+    cleaned = clean_text(sample_text)
+
+    print("Original text:")
+    print(repr(sample_text))
+
+    print("\nCleaned text:")
+    print(repr(cleaned))
+
+    print("\nReadable output:")
+    print(cleaned)
+
+    # Verify cleaning behaviour.
+    assert "Refund Policy" in cleaned
+    assert "Customers may request a refund." in cleaned
+    assert "\x00" not in cleaned
+    assert "\n\n\n" not in cleaned
+
+    print("\nText cleaning test passed!")
+
+
+if __name__ == "__main__":
+    test_clean_text()
